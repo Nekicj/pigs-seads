@@ -14,7 +14,7 @@ import com.pedropathing.util.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-//import Controllers.ActionsController;
+import Controllers.ActionsController;
 //import Controllers.LiftController;
 //import Controllers.OuttakeController;
 
@@ -31,7 +31,7 @@ public class SpecimenAutoSnake extends OpMode {
 
     private Follower follower;
 //    private OuttakeController outtakeController;
-//    private ActionsController actionsController;
+    private ActionsController actionsController;
     private Timer pathTimer, opmodeTimer;
     private DelayedPoseAction takeAtSpec1 = new DelayedPoseAction();
     private DelayedPoseAction takeAtSpace6 = new DelayedPoseAction();
@@ -68,7 +68,7 @@ public class SpecimenAutoSnake extends OpMode {
     private final Pose CPto3 = new Pose(57.15, 18.97);
     private final Pose toHP2 = new Pose(19.2, 7.59, 0);
     private final Pose CPtoSpace = new Pose(16.91, 60.7);
-    private final Pose toSpace = new Pose(38.75, 67.08, 0);
+    private final Pose toSpace = new Pose(36.5, 67.08, 0);
     private final Pose pickyzone = new Pose(18, 33.7, 0);
 
     private final Pose PickPos = new Pose(9.6, 33.7, 0);
@@ -394,8 +394,8 @@ public class SpecimenAutoSnake extends OpMode {
         pathTimer = new Timer();
         opmodeTimer = new Timer();
         opmodeTimer.resetTimer();
-//        actionsController = new ActionsController(hardwareMap);
-//        actionsController.setExtendTarget(0);
+        actionsController = new ActionsController(hardwareMap);
+        actionsController.setExtendTarget(0);
 //        actionsController.setLiftToTransfer();
 //        outtakeController.setClawRotateToPush();
 
