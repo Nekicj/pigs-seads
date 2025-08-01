@@ -376,9 +376,16 @@ private final Pose startPose = new Pose(9.15, 55.8, Math.toRadians(0));  // Star
                         actionsController.toPushSpecimen();
                         follower.followPath(toClip, true);
                         hasTakenAtSpec1 = false;
-                        setPathState(14);
+                        setPathState(16);
                         stage7 = 0;
                     }
+                }
+                break;
+            case 16:
+                if(!follower.isBusy()) {
+                    follower.followPath(fromClip,true);
+                    setPathState(17);
+
                 }
                 break;
 
