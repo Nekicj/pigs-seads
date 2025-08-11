@@ -36,7 +36,7 @@ public class LiftController {
     public enum Position{
         HOME(0),
         SPECIMEN_TAKE(0),
-        SPECIMEN_PUSH(560),
+        SPECIMEN_PUSH(615),
         MAX(1190),
         HANG_MAX(2130);//650
 
@@ -66,9 +66,9 @@ public class LiftController {
 
     }
 
-    public static double target = 0;
-    public static double liftTargetChangeSpeed = 3000;
-    public static double tolerance = 20;
+    double target = 0;
+    double liftTargetChangeSpeed = 3000;
+    double tolerance = 20;
     ElapsedTime elapsedTimer = new ElapsedTime();
 
 
@@ -142,6 +142,13 @@ public class LiftController {
         leftKozel.setPower(power);
         rightKozel.setPower(power);
     }
+    public void liftManual(boolean isUp,double liftSpeed){
+        if (isUp){
+            target += liftSpeed;
+        }else{
+            target -= liftSpeed;
+        }
+    }
 
     public void setTargetPosition(double targetPosition){
         target = targetPosition;
@@ -149,6 +156,9 @@ public class LiftController {
 
     public double getCurrentPosition(){
         return target;
+    }
+    public void setLiftUpBit(){
+        target += 15;
     }
 
     public boolean isAtPosition() {

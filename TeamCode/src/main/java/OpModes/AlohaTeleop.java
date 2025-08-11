@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareDevice;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import Controllers.ActionsController;
 import Controllers.BaseController;
@@ -38,6 +39,8 @@ public class AlohaTeleop extends LinearOpMode {
 
     private boolean isFieldCentric = false;
 
+    ElapsedTime elapsedTimer = new ElapsedTime();
+
 
     @Override
     public void runOpMode(){
@@ -51,6 +54,7 @@ public class AlohaTeleop extends LinearOpMode {
 
 
         telemetry.addData("Status, ","Initialized");
+        elapsedTimer.reset();
         waitForStart();
 
         while (opModeIsActive()){
@@ -74,35 +78,40 @@ public class AlohaTeleop extends LinearOpMode {
 
 
             if (driver2.wasJustPressed(GamepadKeys.Button.LEFT_BUMPER)){
+                actionsController.toIntakeLow();
                 actionsController.toPushSpecimen();}
 
 
-            if (driver1.wasJustPressed(GamepadKeys.Button.X)){
+            if (gamepad1.left_trigger > 0 && elapsedTimer.milliseconds() > 600){
                 if (!isExtended){
+                    elapsedTimer.reset();
                     actionsController.toIntakeAim();
                     extendLenght = ExtendController.Positions.EXTEND_MAX.getPos();
                     isExtended = true;
                     actionsController.setLiftToTransfer();
                 }else{
+                    elapsedTimer.reset();
                     isExtended = false;
                     actionsController.setRotateClaw(4);
                     actionsController.setIntakeToStandard();
 
                     extendLenght = 0;
                 }
-            }else if (driver1.wasJustPressed(GamepadKeys.Button.A) && isExtended){
+            }else if (gamepad1.right_trigger > 0 && isExtended && elapsedTimer.milliseconds() > 600){
                 if(!isIntakeTaken){
+                    elapsedTimer.reset();
                     actionsController.toIntakeTake();
                     isIntakeTaken = true;
                     isIntakeOpen = false;
                 }else{
+                    elapsedTimer.reset();
                     actionsController.setIntakeClaw(true);
                     isIntakeTaken = false;
                     isIntakeOpen = true;
                 }
             }
 
-            if (driver2.wasJustPressed(GamepadKeys.Button.DPAD_UP) || driver1.wasJustPressed(GamepadKeys.Button.DPAD_UP)){
+            if (driver2.wasJustPressed(GamepadKeys.Button.DPAD_UP)){
                 isExtended = false;
                 isIntakeOpen = true;
                 actionsController.setTransferNBusket();
@@ -111,24 +120,26 @@ public class AlohaTeleop extends LinearOpMode {
                 actionsController.setLiftToTransfer();
             }
 
-            if (gamepad1.left_trigger > 0 && isExtended && extendLenght > 0){
+            if (gamepad2.left_trigger > 0 && isExtended && extendLenght > 0){
                 extendLenght -= extendSpeed;}
 
 
-            if(gamepad1.right_trigger > 0 && isExtended && extendLenght < ExtendController.Positions.EXTEND_MAX.getPos()){
+            if(gamepad2.right_trigger > 0 && isExtended && extendLenght < ExtendController.Positions.EXTEND_MAX.getPos()){
                 extendLenght += extendSpeed;}
 
 
-            if (driver1.wasJustPressed(GamepadKeys.Button.B) || driver1.wasJustPressed(GamepadKeys.Button.RIGHT_STICK_BUTTON) || driver1.wasJustPressed(GamepadKeys.Button.LEFT_STICK_BUTTON)){
+            if (driver2.wasJustPressed(GamepadKeys.Button.B) ){
                 isIntakeOpen = !isIntakeOpen;
                 actionsController.setClaws(isIntakeOpen);}
 
-            if (driver1.wasJustPressed(GamepadKeys.Button.DPAD_RIGHT)){
+            if (driver2.wasJustPressed(GamepadKeys.Button.DPAD_RIGHT)){
                 actionsController.toTehnoZ();
                 isIntakeOpen = false;
 
-            }else if (driver1.wasJustPressed(GamepadKeys.Button.DPAD_LEFT)){
-                actionsController.toIntakeLow();
+            }
+
+            if (driver1.wasJustPressed(GamepadKeys.Button.DPAD_UP)){
+                actionsController.setLiftUp();
             }
 
 
@@ -137,9 +148,9 @@ public class AlohaTeleop extends LinearOpMode {
             }else if (driver1.wasJustPressed(GamepadKeys.Button.RIGHT_BUMPER)){
                 actionsController.clawRotate(false);}
 
-            if (gamepad2.left_trigger > 0){
+            if (driver2.wasJustPressed(GamepadKeys.Button.A)){
                 actionsController.liftManual(false,liftChangeSpeed);}
-            else if (gamepad2.right_trigger > 0){
+            else if (driver2.wasJustPressed(GamepadKeys.Button.Y)){
                 actionsController.liftManual(true,liftChangeSpeed);}
 
             actionsController.setExtendTarget(extendLenght);

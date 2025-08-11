@@ -68,8 +68,8 @@ public class LiftsTester extends LinearOpMode {
             double rightLiftCurrent = rightLift.getCurrentPosition();
             double rightLiftPower = rightLiftPidController.calculate(rightLiftCurrent, liftTargetPosition);
 
-//            leftLift.set(leftLiftPower);
-//            rightLift.set(rightLiftPower);
+            leftLift.set(leftLiftPower);
+            rightLift.set(rightLiftPower);
 
             telemetry.addData("target",liftTargetPosition);
             telemetry.addData("Left pose",leftLift.getCurrentPosition());

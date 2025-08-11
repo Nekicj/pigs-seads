@@ -39,9 +39,9 @@ public class IntakeController {
 
         INTAKE_ARM_TAKE(0.15),
 
-        INTAKE_ARM_TRANSFER(0.64),
+        INTAKE_ARM_TRANSFER(0.61),
 
-        INTAKE_ARM_LOW(0.3),
+        INTAKE_ARM_LOW(0.37),
 
         INTAKE_KRUTILKA_MIDDLE(0.475),
 
@@ -123,7 +123,10 @@ public class IntakeController {
     public void setIntakeToLow(){
         safeSetPosition(leftIntakeArm,Servos.INTAKE_ARM_LOW.getPos());
         safeSetPosition(rightIntakeArm,Servos.INTAKE_ARM_LOW.getPos());
-        safeSetPosition(intakeKrutilka,Servos.INTAKE_KRUTILKA_MIDDLE.getPos());}
+        safeSetPosition(intakeKrutilka,Servos.INTAKE_KRUTILKA_MIDDLE.getPos());
+        safeSetPosition(clawRotate,Servos.INTAKE_CLAW_ROTATE_4.getPos());
+
+    }
 
     public void intakeRotateControl(double left_trigger,double right_trigger){
         intakeRotatePos += left_trigger * rotateIntakeSpeed;

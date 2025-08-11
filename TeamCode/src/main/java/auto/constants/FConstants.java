@@ -23,11 +23,11 @@ public class FConstants {
 
         FollowerConstants.mass = 13.5;
 
-        FollowerConstants.xMovement = 77.56;
+        FollowerConstants.xMovement = 71.56;
         FollowerConstants.yMovement = 58.84;
 
-        FollowerConstants.forwardZeroPowerAcceleration = -31.6;
-        FollowerConstants.lateralZeroPowerAcceleration = -57.5;
+        FollowerConstants.forwardZeroPowerAcceleration = -26.277369813393808;
+        FollowerConstants.lateralZeroPowerAcceleration = -60.4;
 
         FollowerConstants.translationalPIDFCoefficients.setCoefficients(0.4,0,0.03,0.001);
         FollowerConstants.useSecondaryTranslationalPID = true;
@@ -35,9 +35,9 @@ public class FConstants {
 
         FollowerConstants.headingPIDFCoefficients.setCoefficients(3,0,0.6,0.45);
         FollowerConstants.useSecondaryHeadingPID = true;
-        FollowerConstants.secondaryHeadingPIDFCoefficients.setCoefficients(2,0,0.35,0.04); // Not being used, @see useSecondaryHeadingPID
+        FollowerConstants.secondaryHeadingPIDFCoefficients.setCoefficients(3,0,0.35,0.04); // Not being used, @see useSecondaryHeadingPID
 
-        FollowerConstants.drivePIDFCoefficients.setCoefficients(0.0048,0,0.0000074,3,0.07);
+        FollowerConstants.drivePIDFCoefficients.setCoefficients(0.007,0,0.0000074,3,0.07);
         FollowerConstants.useSecondaryDrivePID = false;
         FollowerConstants.secondaryDrivePIDFCoefficients.setCoefficients(0.1,0,0,0.6,0); // Not being used, @see useSecondaryDrivePID
 

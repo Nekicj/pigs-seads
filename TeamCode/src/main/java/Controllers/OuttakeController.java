@@ -11,13 +11,13 @@ public class OuttakeController {
     private Servo armLeft = null;
     private Servo armRight = null;
 
-    public static double CLAW_OPEN_V = 0.4;
-    public static double CLAW_CLOSE_V = 0.6;
+    public static double CLAW_OPEN_V = 0.5;
+    public static double CLAW_CLOSE_V = 0.17;
     public static double outtake_push_basket = 0.4;
 
     public static enum Servos{
-        OUTTAKE_TAKE_SPECIMEN(0.185),
-        OUTTAKE_PUSH_SPECIMEN(0.79),
+        OUTTAKE_TAKE_SPECIMEN(0.19),
+        OUTTAKE_PUSH_SPECIMEN(0.81),
 
         OUTTAKE_PUSH_BASKET(outtake_push_basket),
         OUTTAKE_ROTATE_BASKET(0.4),
@@ -28,8 +28,8 @@ public class OuttakeController {
         CLAW_ROTATE_TAKE_SPECIMEN(0.1),
         CLAW_ROTATE_PUSH_SPECIMEN(0.4),
 
-        CLAW_ROTATE_TRANSFER(0.8),
-        OUTTAKE_ARM_TRANSFER(0.65);
+        CLAW_ROTATE_TRANSFER(0.65),
+        OUTTAKE_ARM_TRANSFER(0.73);
 
 
 

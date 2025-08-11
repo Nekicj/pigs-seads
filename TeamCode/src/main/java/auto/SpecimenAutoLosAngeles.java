@@ -65,22 +65,22 @@ public class SpecimenAutoLosAngeles extends OpMode {
 //    private final Pose way1to3 = new Pose(59.19, 7.7, 0 );
 //    private final Pose tohp3 = new Pose(19.5, 7.9, 0);
     private final Pose startPose = new Pose(9.15, 55.8, Math.toRadians(0));  // Starting position
-    private final Pose Spec1 = new Pose(40.2, 68.09, 0);
-    private final Pose CPto1 = new Pose(13.48, 41.12);
-    private final Pose Samp1 = new Pose(67.2, 28, 0);
+    private final Pose Spec1 = new Pose(39, 68, 0);
+    private final Pose CPto1 = new Pose(13.48, 40.5);
+    private final Pose Samp1 = new Pose(63.2, 28, 0);
 
     private final Pose toHP = new Pose(21.2, 21.65, 0);
     private final Pose Samp2 = new Pose(60.35, 14.3, 0);
     private final Pose CPtoHP = new Pose(61, 18.75);
     private final Pose CPto2 = new Pose(58.7, 27.46);
-    private final Pose Samp3 = new Pose(62.48,9.3, 0);
+    private final Pose Samp3 = new Pose(62.48,11.3, 0);
     private final Pose CPto3 = new Pose(59.15, 18.97);
     private final Pose toHP2 = new Pose(20.2, 9.1, 0);
-    private final Pose toSpace = new Pose(41.3, 70, 0);
-    private final Pose toSpaceCP = new Pose(28.5, 48.8, 0);
+    private final Pose toSpace = new Pose(42, 70, 0);
+    private final Pose toSpaceCP = new Pose(27.11, 48.8, 0);
     //private final Pose pickyzone = new Pose(14, 33, 0);
 
-    private final Pose PickPos = new Pose(9.35, 33, 0);
+    private final Pose PickPos = new Pose(9.7, 33, 0);
     private final Pose Spec2 = new Pose(7.8+12.91206598205746, 56.06+39.76907356578898, 0.022974112383540985);
 
     private Path Score, Park;
@@ -203,20 +203,21 @@ public class SpecimenAutoLosAngeles extends OpMode {
                 if(!follower.isBusy()) {
                     actionsController.toTakeSpecimen();
                     follower.followPath(Grab1,true);
-                    follower.setMaxPower(0.9);
+                    follower.setMaxPower(1);
                     setPathState(2);
                 }
                 break;
             case 2:
                 if(!follower.isBusy()) {
                     follower.followPath(Grab2,true);
-                    follower.setMaxPower(1);
+                    follower.setMaxPower(0.9);
                     setPathState(3);
                 }
                 break;
             case 3:
                 if(!follower.isBusy()) {
                     follower.followPath(Grab3,true);
+                    follower.setMaxPower(1);
                     setPathState(4);
 
                 }
@@ -224,7 +225,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
             case 4:
                 if(!follower.isBusy()) {
                     follower.followPath(GrabToPick,true);
-                    follower.setMaxPower(0.9);
+                    follower.setMaxPower(1);
                     setPathState(5);
 
                 }
@@ -251,7 +252,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                         stageTimer.reset();
                     }
 
-                    if (stage4 == 2 && stageTimer.seconds() >= 0.17) {
+                    if (stage4 == 2 && stageTimer.seconds() >= 0.25) {
                         follower.followPath(toClip, true);
                         actionsController.toPushSpecimen();
                         hasTakenAtSpec1 = false;
@@ -265,7 +266,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                     follower.followPath(fromClip,true);
                     actionsController.setClaws(false);
                     actionsController.toTakeSpecimen();
-                    follower.setMaxPower(0.9);
+                    follower.setMaxPower(1);
                     setPathState(8);
 
                 }
@@ -292,7 +293,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                         stageTimer5.reset();
                     }
 
-                    if (stage5 == 2 && stageTimer5.seconds() >= 0.17) {
+                    if (stage5 == 2 && stageTimer5.seconds() >= 0.25) {
                         follower.followPath(toClip, true);
                         actionsController.toPushSpecimen();
                         hasTakenAtSpec1 = false;
@@ -306,7 +307,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                     actionsController.toTakeSpecimen();
                     actionsController.setClaws(false);
                     follower.followPath(fromClip,true);
-                    follower.setMaxPower(0.9);
+                    follower.setMaxPower(1);
                     setPathState(11);
 
                 }
@@ -333,7 +334,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                         stageTimer6.reset();
                     }
 
-                    if (stage6 == 2 && stageTimer6.seconds() >= 0.17) {
+                    if (stage6 == 2 && stageTimer6.seconds() >= 0.25) {
                         actionsController.toPushSpecimen();
                         follower.followPath(toClip, true);
                         hasTakenAtSpec1 = false;
@@ -347,7 +348,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                     follower.followPath(fromClip,true);
                     actionsController.setClaws(false);
                     actionsController.toTakeSpecimen();
-                    follower.setMaxPower(0.8);
+                    follower.setMaxPower(1);
                     setPathState(15);
                 }
                 break;
@@ -373,7 +374,7 @@ public class SpecimenAutoLosAngeles extends OpMode {
                         stageTimer7.reset();
                     }
 
-                    if (stage7 == 2 && stageTimer7.seconds() >= 0.17) {
+                    if (stage7 == 2 && stageTimer7.seconds() >= 0.25) {
                         actionsController.toPushSpecimen();
                         follower.followPath(toClip, true);
                         hasTakenAtSpec1 = false;

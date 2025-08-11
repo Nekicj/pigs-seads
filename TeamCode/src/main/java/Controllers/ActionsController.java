@@ -294,6 +294,9 @@ public class ActionsController {
 
         intakeScheduler.start();
     }
+    public void setLiftUp(){
+        liftController.setLiftUpBit();
+    }
 
 
     public void setClaws(boolean isIntakeOpen){
@@ -342,16 +345,7 @@ public class ActionsController {
 
 
     public void liftManual(boolean toUp, double speed){
-        double liftTarget = liftController.getCurrentPosition();
-
-        if (toUp && liftTarget < LiftController.Position.MAX.getPos()){
-            liftTarget += speed;
-        }
-        else if(!toUp){
-            liftTarget -= speed;
-        }
-
-        liftController.setTargetPosition(liftTarget);
+        liftController.liftManual(toUp,speed);
     }
 
 }
